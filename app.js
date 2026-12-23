@@ -385,6 +385,7 @@
     const wheelHoleBezels = document.getElementById('wheel-hole-bezels');
     const circlesOrbitLayer = document.getElementById('rotary-circles-orbit-layer');
     const bgSlidesContainer = document.getElementById('dial-bg-slides');
+    const mobileDialSelector = document.getElementById('mobile-dial-selector');
 
     const heroImg = document.getElementById('hero-crepe-img');
     if (heroImg) {
@@ -399,6 +400,7 @@
     const bezelsFrag = document.createDocumentFragment();
     const circlesFrag = document.createDocumentFragment();
     const bgSlidesFrag = document.createDocumentFragment();
+    const mobilePillsFrag = document.createDocumentFragment();
 
     const svgHoleRadiusOrbit = 186;
     const svgHoleCutoutR = 38;
@@ -458,6 +460,27 @@
         }, { once: true });
         bgSlidesFrag.appendChild(bgImg);
       }
+
+      if (mobileDialSelector) {
+        const pillBtn = document.createElement('button');
+        pillBtn.type = 'button';
+        pillBtn.className = `mobile-dial-pill ${index === 0 ? 'is-active' : ''}`;
+        pillBtn.setAttribute('role', 'tab');
+        pillBtn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+        pillBtn.setAttribute('aria-label', dish.title);
+        pillBtn.innerHTML = `<img src="${dish.thumb}" alt="${dish.shortName}" loading="lazy" width="52" height="52" /><span>${dish.digit}</span>`;
+        const pillImg = pillBtn.querySelector('img');
+        if (pillImg) {
+          pillImg.addEventListener('error', () => {
+            pillImg.src = createFallbackCrepeSvgDataUri(dish);
+          }, { once: true });
+        }
+        pillBtn.addEventListener('click', () => {
+          playRotaryTick(840, 0.03);
+          scrollToDishIndex(index);
+        });
+        mobilePillsFrag.appendChild(pillBtn);
+      }
     });
 
     maskCutouts.replaceChildren(maskFrag);
@@ -465,6 +488,9 @@
     circlesOrbitLayer.replaceChildren(circlesFrag);
     if (bgSlidesContainer) {
       bgSlidesContainer.replaceChildren(bgSlidesFrag);
+    }
+    if (mobileDialSelector) {
+      mobileDialSelector.replaceChildren(mobilePillsFrag);
     }
   }
 
@@ -477,6 +503,12 @@
 
     document.querySelectorAll('.dial-bg-photo').forEach((img, i) => {
       img.classList.toggle('is-active', i === index);
+    });
+
+    document.querySelectorAll('.mobile-dial-pill').forEach((pill, i) => {
+      const isCurrent = i === index;
+      pill.classList.toggle('is-active', isCurrent);
+      pill.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
     });
 
     const numEl = document.getElementById('bg-info-num');
@@ -593,10 +625,15 @@
 
     const bgInfoContent = document.getElementById('dial-bg-info-content');
     if (bgInfoContent) {
-      const lockStrength = Math.max(0.88, 1 - distToNearest * 0.25);
-      const offsetX = distToNearest * 10;
-      bgInfoContent.style.opacity = lockStrength.toFixed(3);
-      bgInfoContent.style.transform = `translate3d(${offsetX.toFixed(1)}px, -50%, 0)`;
+      if (window.innerWidth <= 900) {
+        bgInfoContent.style.opacity = '1';
+        bgInfoContent.style.transform = 'none';
+      } else {
+        const lockStrength = Math.max(0.88, 1 - distToNearest * 0.25);
+        const offsetX = distToNearest * 10;
+        bgInfoContent.style.opacity = lockStrength.toFixed(3);
+        bgInfoContent.style.transform = `translate3d(${offsetX.toFixed(1)}px, -50%, 0)`;
+      }
     }
 
     if (nearestIndex !== currentDiscreteIndex) {
