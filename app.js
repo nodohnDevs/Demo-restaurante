@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BISTRO DEMO (@bistrodemo) — Plantilla Interactiva para Restaurante
+   NODO DEMO (@nododemo) — Plantilla Interactiva para Restaurante
    Catálogo de Demostración | Menú, Rueda Rotatoria y Reservaciones
    ========================================================================== */
 
@@ -89,7 +89,7 @@
       digit: '5',
       num: '05',
       shortName: 'Burger Ahumada',
-      title: '05 — Burger Bistró Ahumada',
+      title: '05 — Burger Ahumada de la Casa',
       description: 'Carne a la parrilla en pan brioche tostado, tocino crujiente, queso fundido, hongos salteados, cebolla caramelizada y aderezo ahumado de la casa.',
       price: '$15.00',
       category: 'BURGERS DE AUTOR',
@@ -187,7 +187,7 @@
       type: 'hamburguesas',
       temp: 'DOBLE PROTEÍNA • CON ACOMPAÑANTE',
       foldName: 'Papas rústicas, fritas o ensalada',
-      pairing: 'También Burger Bistró Ahumada: $15.00',
+      pairing: 'También Burger Ahumada de la Casa: $15.00',
       bars: [0.32, 0.98, 0.92],
       foldRotation: 90,
       foldPath: 'M32 10 L54 48 H10 Z',
@@ -196,7 +196,7 @@
     },
     {
       num: '05',
-      title: 'Burger Bistró Ahumada',
+      title: 'Burger Ahumada de la Casa',
       description: 'Carne de res a la parrilla, tocino, queso fundido, champiñones salteados, lechuga fresca, cebolla caramelizada y aderezo ahumado.',
       price: '$15.00',
       category: 'BURGERS DE AUTOR',
@@ -263,13 +263,13 @@
     {
       num: '09',
       title: 'Brioche Dorado & Frutos del Bosque',
-      description: 'Pan brioche artesanal sellado a la mantequilla con compota tibia de frutos rojos ($11.50) o Desayuno Bistró de huevo, jamón y queso ($13.50).',
+      description: 'Pan brioche artesanal sellado a la mantequilla con compota tibia de frutos rojos ($11.50) o Desayuno de la Casa de huevo, jamón y queso ($13.50).',
       price: '$11.50',
       category: 'BRUNCH TODO EL DÍA',
       type: 'desayunos',
       temp: 'PAN BRIOCHE & COMPOTA DE FRUTOS',
       foldName: 'Desayunos de la Casa',
-      pairing: 'Sandwich Mañanero Bistró: $14.00',
+      pairing: 'Sandwich Mañanero de la Casa: $14.00',
       bars: [0.85, 0.30, 0.80],
       foldRotation: 180,
       foldPath: 'M32 32 L56 18 A28 28 0 0 1 56 46 Z',
