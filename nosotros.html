@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Demo — Plantilla de Restaurante | Nosotros</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F9F6F0',
+            marfil: '#F3ECE0',
+            hueso: '#FFFFFF',
+            borde: '#E5DEC9',
+            carbon: '#231F20',
+            caramelo: '#C88A3B',
+            terracota: '#A65A3A',
+            frutos: '#7A2E3A',
+            salvia: '#5E7153',
+            cacao: '#3B2314'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-crema text-carbon editorial-grid-bg antialiased selection:bg-caramelo/20">
+
+  <div id="top-scroll-progress" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN (INICIO, MENÚ, NOSOTROS, CONTACTO) -->
+  <header id="site-header" class="site-header">
+    <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none">
+      <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-caramelo bg-carbon text-crema shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <span class="font-serif text-sm font-semibold tracking-wider text-caramelo">BD</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif text-lg md:text-xl font-semibold tracking-[0.16em] text-carbon leading-none">
+          BISTRO DEMO
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.22em] text-terracota uppercase mt-1">
+          Plantilla de Restaurante • Demo Interactivo
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="primary-nav-list">
+        <li><a href="./index.html" class="nav-page-link">Inicio</a></li>
+        <li><a href="./menu.html" class="nav-page-link">Menú</a></li>
+        <li><a href="./nosotros.html" class="nav-page-link" aria-current="page">Nosotros</a></li>
+        <li><a href="./contacto.html" class="nav-page-link">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center">
+      <a href="./contacto.html#reservar" class="btn-pill-reserve ui-chrome-no-select">
+        <span class="dot"></span>
+        <span>Reservar</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main-container">
+    <!-- Hero Editorial Nosotros -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8 border-b border-borde pb-14">
+      <div class="lg:col-span-7">
+        <span class="font-mono text-xs uppercase tracking-[0.24em] text-caramelo font-semibold">
+          NUESTRA HISTORIA • SAVOIR-FAIRE
+        </span>
+        <h1 class="font-serif text-4xl md:text-6xl font-medium text-carbon leading-tight mt-3">
+          Cocina contemporánea, alma de <span class="italic text-caramelo">bistró artesanal</span>.
+        </h1>
+        <p class="font-sans text-sm md:text-base text-carbon/75 leading-relaxed mt-6 max-w-2xl">
+          En <strong>Bistro Demo</strong> presentamos una experiencia editorial diseñada como plantilla interactiva para restaurantes, cafés y bistrós: desde la narrativa de tu cocina y el cuidado por cada ingrediente, hasta un catálogo visual y sistema de reservas listo para personalizar.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <a href="./menu.html" class="inline-flex items-center gap-2 bg-carbon text-crema font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-full border border-caramelo hover:bg-caramelo hover:text-carbon transition">
+            <span>Explorar el Menú →</span>
+          </a>
+          <a href="./contacto.html" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-carbon px-5 py-3.5 rounded-full border border-borde hover:border-carbon transition">
+            <span>Reservar una Mesa</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-72 h-72 md:w-88 md:h-88 rounded-full overflow-hidden border-4 border-hueso shadow-xl ring-2 ring-caramelo">
+          <img
+            src="https://images.unsplash.com/photo-1515467837915-15c4777ba46a?auto=format&fit=crop&w=900&q=80"
+            alt="Preparación artesanal en Bistro Demo"
+            fetchpriority="high"
+            width="420"
+            height="420"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pilares del Bistró -->
+    <section class="py-14" aria-label="Pilares culinarios">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <article class="bg-hueso border border-borde p-7 rounded-2xl shadow-sm">
+          <span class="font-mono text-xs text-caramelo font-semibold">01 / LA MASA</span>
+          <h2 class="font-serif text-2xl font-semibold text-carbon mt-2">Fermentación y Reposo de 12 Horas</h2>
+          <p class="font-sans text-xs md:text-sm text-carbon/75 leading-relaxed mt-3">
+            Batimos harinas seleccionadas con leche fresca, mantequilla avellana y un toque de vainilla natural, dejando reposar la mezcla para lograr una textura ligera e inconfundible.
+          </p>
+        </article>
+
+        <article class="bg-hueso border border-borde p-7 rounded-2xl shadow-sm">
+          <span class="font-mono text-xs text-terracota font-semibold">02 / LA PLANCHA</span>
+          <h2 class="font-serif text-2xl font-semibold text-carbon mt-2">Hierro Fundido a 195°C</h2>
+          <p class="font-sans text-xs md:text-sm text-carbon/75 leading-relaxed mt-3">
+            Cada crepa y galette salada se extiende al momento en el billig tradicional, logrando el caramelizado natural de los azúcares y el pliegue característico de cada receta.
+          </p>
+        </article>
+
+        <article class="bg-hueso border border-borde p-7 rounded-2xl shadow-sm">
+          <span class="font-mono text-xs text-frutos font-semibold">03 / EL MARIDAJE</span>
+          <h2 class="font-serif text-2xl font-semibold text-carbon mt-2">Café de Especialidad de Origen</h2>
+          <p class="font-sans text-xs md:text-sm text-carbon/75 leading-relaxed mt-3">
+            Seleccionamos lotes de altura en tueste medio y métodos de filtrado que armonizan con nuestra pastelería artesanal, desayunos y platos salados.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

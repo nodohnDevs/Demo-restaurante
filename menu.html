@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Demo — Plantilla de Restaurante | Menú</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F9F6F0',
+            marfil: '#F3ECE0',
+            hueso: '#FFFFFF',
+            borde: '#E5DEC9',
+            carbon: '#231F20',
+            caramelo: '#C88A3B',
+            terracota: '#A65A3A',
+            frutos: '#7A2E3A',
+            salvia: '#5E7153',
+            cacao: '#3B2314'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-crema text-carbon editorial-grid-bg antialiased selection:bg-caramelo/20">
+
+  <div id="top-scroll-progress" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN (INICIO, MENÚ, NOSOTROS, CONTACTO) -->
+  <header id="site-header" class="site-header">
+    <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none">
+      <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-caramelo bg-carbon text-crema shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <span class="font-serif text-sm font-semibold tracking-wider text-caramelo">BD</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif text-lg md:text-xl font-semibold tracking-[0.16em] text-carbon leading-none">
+          BISTRO DEMO
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.22em] text-terracota uppercase mt-1">
+          Plantilla de Restaurante • Demo Interactivo
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="primary-nav-list">
+        <li><a href="./index.html" class="nav-page-link">Inicio</a></li>
+        <li><a href="#catalogo-menu" data-scroll-target="#catalogo-menu" class="nav-page-link" aria-current="page">Menú</a></li>
+        <li><a href="./nosotros.html" class="nav-page-link">Nosotros</a></li>
+        <li><a href="./contacto.html" class="nav-page-link">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center">
+      <a href="./contacto.html#reservar" class="btn-pill-reserve ui-chrome-no-select">
+        <span class="dot"></span>
+        <span>Reservar</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECCIÓN 1: HERO DE RECOMENDACIONES DEL CHEF
+         ====================================================================== -->
+    <section class="pt-28 pb-16 border-b border-borde" aria-label="Recomendaciones de Bistro Demo">
+      <div class="max-w-[1240px] mx-auto px-5 md:px-14">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2.5 bg-hueso border border-borde px-3.5 py-1 rounded-full mb-3">
+              <span class="h-2 w-2 rounded-full bg-caramelo"></span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-caramelo font-semibold">
+                MENÚ DE DEMOSTRACIÓN • PLANTILLA BISTRÓ
+              </span>
+            </div>
+            <h1 class="font-serif text-4xl md:text-6xl font-medium text-carbon leading-tight">
+              Recomendaciones del <span class="italic text-caramelo">Chef</span>
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#catalogo-menu"
+              data-scroll-target="#catalogo-menu"
+              class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] bg-carbon text-crema px-5 py-3 rounded-full border border-caramelo hover:bg-caramelo hover:text-carbon transition"
+            >
+              <span>Platos Principales ↓</span>
+            </a>
+            <a
+              href="#carta-comidas"
+              data-scroll-target="#carta-comidas"
+              class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] bg-hueso text-carbon px-5 py-3 rounded-full border border-borde hover:border-caramelo transition"
+            >
+              <span>Carta Completa ↓</span>
+            </a>
+            <a
+              href="#carta-bebidas"
+              data-scroll-target="#carta-bebidas"
+              class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] bg-hueso text-carbon px-5 py-3 rounded-full border border-borde hover:border-caramelo transition"
+            >
+              <span>Carta de Bebidas ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Spotlight + 3 Chef Recommendation Selector Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+          <!-- Left (7 cols): Main Spotlight Recommended Dish Card -->
+          <article
+            id="menu-hero-spotlight"
+            class="lg:col-span-7 bg-hueso border border-borde rounded-3xl overflow-hidden shadow-lg flex flex-col justify-between relative"
+            aria-live="polite"
+          >
+            <div class="relative h-72 md:h-80 bg-carbon overflow-hidden">
+              <img
+                id="rec-spotlight-img"
+                src="https://images.unsplash.com/photo-1610636056460-fd6aefd8cdf1?auto=format&fit=crop&w=1000&q=80"
+                alt="01 — Crepa del Puerto"
+                fetchpriority="high"
+                width="800"
+                height="480"
+                class="w-full h-full object-cover transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/25 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-4 inset-x-5 flex items-center justify-between z-10">
+                <span id="rec-spotlight-tag" class="font-mono text-[10px] uppercase tracking-[0.18em] bg-carbon/90 text-caramelo px-3.5 py-1 rounded-full border border-caramelo/60 font-semibold">
+                  ★ RECOMENDACIÓN #1 • ESPECIALIDAD SALADA
+                </span>
+                <span id="rec-spotlight-category" class="font-mono text-[10px] uppercase tracking-[0.15em] bg-crema/95 text-carbon px-3 py-1 rounded-full border border-borde font-semibold">
+                  ESPECIALIDAD SALADA
+                </span>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-5 flex items-end justify-between gap-4 z-10">
+                <div>
+                  <span id="rec-spotlight-temp" class="font-mono text-[11px] uppercase tracking-[0.16em] text-crema/85 block">
+                    SALSA CREMOSA &amp; HIERBAS FINAS
+                  </span>
+                  <h2 id="rec-spotlight-title" class="font-serif text-3xl md:text-4xl font-semibold text-crema leading-tight mt-0.5">
+                    01 — Crepa del Puerto
+                  </h2>
+                </div>
+                <span id="rec-spotlight-price" class="font-mono text-lg md:text-xl font-bold text-carbon bg-caramelo px-4 py-1.5 rounded-full shadow-md border border-crema/50 whitespace-nowrap">
+                  $18.50
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6 md:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <p id="rec-spotlight-desc" class="font-sans text-sm md:text-base text-carbon/85 leading-relaxed">
+                  Camarones salteados al vino blanco en salsa cremosa de parmesano y hierbas mediterráneas (disponible también en versión picante suave).
+                </p>
+
+                <div class="mt-4 pt-4 border-t border-borde flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracota font-semibold block">
+                      ESPECIALIDAD &amp; MARIDAJE
+                    </span>
+                    <p id="rec-spotlight-pairing" class="font-serif italic text-lg md:text-xl text-carbon mt-0.5">
+                      Crepa del Puerto Clásica / Picante • Maridaje sugerido: Copa de Vino Blanco
+                    </p>
+                  </div>
+
+                  <a
+                    href="./contacto.html#reservar"
+                    class="font-mono text-[11px] uppercase tracking-[0.14em] text-caramelo hover:text-carbon font-semibold underline"
+                  >
+                    Reservar una Mesa →
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3 Sensory Bars -->
+              <div class="grid grid-cols-3 gap-4 mt-5 pt-4 border-t border-borde/80">
+                <div>
+                  <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-carbon font-semibold mb-1.5">
+                    <span>Dulzor</span>
+                    <span id="rec-bar-val-1" class="text-caramelo">20%</span>
+                  </div>
+                  <div class="h-2.5 w-full bg-borde rounded-full overflow-hidden">
+                    <div id="rec-bar-fill-1" class="h-full bg-caramelo origin-left transition-transform duration-300" style="transform: scaleX(0.20);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-carbon font-semibold mb-1.5">
+                    <span>Umami</span>
+                    <span id="rec-bar-val-2" class="text-terracota">96%</span>
+                  </div>
+                  <div class="h-2.5 w-full bg-borde rounded-full overflow-hidden">
+                    <div id="rec-bar-fill-2" class="h-full bg-terracota origin-left transition-transform duration-300" style="transform: scaleX(0.96);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-carbon font-semibold mb-1.5">
+                    <span>Crujiente</span>
+                    <span id="rec-bar-val-3" class="text-frutos">82%</span>
+                  </div>
+                  <div class="h-2.5 w-full bg-borde rounded-full overflow-hidden">
+                    <div id="rec-bar-fill-3" class="h-full bg-frutos origin-left transition-transform duration-300" style="transform: scaleX(0.82);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right (5 cols): 3 Interactive Chef Recommendation Cards -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4" role="list" aria-label="Platos principales recomendados">
+            <button
+              type="button"
+              data-rec-index="0"
+              data-rec-badge="★ RECOMENDACIÓN #1 • ESPECIALIDAD SALADA"
+              class="rec-pick-card is-selected group text-left bg-hueso border-2 border-caramelo p-4 rounded-2xl shadow-sm hover:shadow-md transition flex items-center gap-4 cursor-pointer"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1610636056460-fd6aefd8cdf1?auto=format&fit=crop&w=320&q=80"
+                alt="Crepa del Puerto"
+                width="84"
+                height="84"
+                class="w-20 h-20 rounded-full object-cover border-2 border-caramelo shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-caramelo font-semibold">
+                    ★ ESPECIALIDAD SALADA
+                  </span>
+                  <span class="font-mono text-xs font-bold text-carbon bg-crema px-2.5 py-0.5 rounded-full border border-borde">
+                    $18.50
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-carbon truncate mt-0.5">
+                  Crepa del Puerto
+                </h3>
+                <p class="font-sans text-xs text-carbon/70 line-clamp-2 mt-1">
+                  Camarones salteados al vino blanco en salsa cremosa de parmesano y hierbas finas.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-rec-index="4"
+              data-rec-badge="★ RECOMENDACIÓN #2 • BURGER DE AUTOR"
+              class="rec-pick-card group text-left bg-hueso border border-borde hover:border-caramelo p-4 rounded-2xl shadow-sm hover:shadow-md transition flex items-center gap-4 cursor-pointer"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1661667064032-901dbc46f1d2?auto=format&fit=crop&w=320&q=80"
+                alt="Burger Bistró Ahumada"
+                loading="lazy"
+                width="84"
+                height="84"
+                class="w-20 h-20 rounded-full object-cover border-2 border-caramelo shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-terracota font-semibold">
+                    ★ BURGERS DE AUTOR
+                  </span>
+                  <span class="font-mono text-xs font-bold text-carbon bg-crema px-2.5 py-0.5 rounded-full border border-borde">
+                    $15.00
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-carbon truncate mt-0.5">
+                  Burger Bistró Ahumada
+                </h3>
+                <p class="font-sans text-xs text-carbon/70 line-clamp-2 mt-1">
+                  Carne a la parrilla en brioche, tocino, queso fundido, hongos, cebolla caramelizada y BBQ.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-rec-index="3"
+              data-rec-badge="★ RECOMENDACIÓN #3 • PASTAS ARTESANALES"
+              class="rec-pick-card group text-left bg-hueso border border-borde hover:border-caramelo p-4 rounded-2xl shadow-sm hover:shadow-md transition flex items-center gap-4 cursor-pointer"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1751182471056-ecd29a41f339?auto=format&fit=crop&w=320&q=80"
+                alt="Tagliatelle al Parmesano"
+                loading="lazy"
+                width="84"
+                height="84"
+                class="w-20 h-20 rounded-full object-cover border-2 border-caramelo shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-salvia font-semibold">
+                    ★ PASTAS
+                  </span>
+                  <span class="font-mono text-xs font-bold text-carbon bg-crema px-2.5 py-0.5 rounded-full border border-borde">
+                    $13 – $17
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-carbon truncate mt-0.5">
+                  Tagliatelle al Parmesano o Pesto
+                </h3>
+                <p class="font-sans text-xs text-carbon/70 line-clamp-2 mt-1">
+                  Clásica $13 | Con Pollo $15 | Con Camarón $17.
+                </p>
+              </div>
+            </button>
+
+            <div class="bg-crema/90 border border-borde p-4 rounded-2xl flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-terracota font-semibold block">
+                  CARTA COMPLETA EN TEXTO
+                </span>
+                <p class="font-sans text-xs text-carbon/80 mt-0.5">
+                  Panini, Sandwiches, Ensaladas, Pastas, Desayunos y toda la Carta de Bebidas abajo.
+                </p>
+              </div>
+              <a href="#carta-bebidas" data-scroll-target="#carta-bebidas" class="font-mono text-[10px] uppercase tracking-[0.14em] text-caramelo font-semibold whitespace-nowrap hover:underline">
+                Bebidas ↓
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 2: PLATOS PRINCIPALES DESTACADOS CON FOTOGRAFÍA
+         ====================================================================== -->
+    <section id="catalogo-menu" class="page-main-container !pt-16 !pb-10" aria-label="Platos principales de demostración">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-caramelo font-semibold">
+            SELECCIÓN VISUAL • PLATOS INSIGNIA
+          </span>
+          <h2 class="font-serif text-4xl md:text-5xl font-medium text-carbon mt-2">
+            Especialidades, Burgers, Pastas &amp; Brunch
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar platos principales">
+          <button type="button" data-menu-filter="todas" class="bg-carbon text-crema font-mono text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-carbon transition cursor-pointer">
+            Todos (9)
+          </button>
+          <button type="button" data-menu-filter="crepas" class="font-mono text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-borde hover:border-caramelo transition cursor-pointer">
+            Crepas (3)
+          </button>
+          <button type="button" data-menu-filter="hamburguesas" class="font-mono text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-borde hover:border-caramelo transition cursor-pointer">
+            Burgers &amp; Casa (3)
+          </button>
+          <button type="button" data-menu-filter="pastas" class="font-mono text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-borde hover:border-caramelo transition cursor-pointer">
+            Pastas (1)
+          </button>
+          <button type="button" data-menu-filter="desayunos" class="font-mono text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-borde hover:border-caramelo transition cursor-pointer">
+            Brunch (2)
+          </button>
+        </div>
+      </div>
+
+      <div id="menu-full-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 3: CARTA DE COMIDAS POR SECCIÓN (DEMO)
+         ====================================================================== -->
+    <section id="carta-comidas" class="page-main-container !pt-6 !pb-10" aria-label="Carta completa de comidas de Bistro Demo">
+      <div class="bg-hueso border-2 border-borde rounded-3xl p-7 md:p-12 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-caramelo via-terracota to-frutos"></div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-borde pb-6 mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.24em] text-caramelo font-semibold">
+              CARTA COMPLETA • BISTRO DEMO
+            </span>
+            <h2 class="font-serif text-3xl md:text-5xl font-medium text-carbon mt-1">
+              Paninis, Sandwiches, Ensaladas, Pastas &amp; Brunch
+            </h2>
+          </div>
+          <p class="font-serif italic text-base md:text-lg text-carbon/70">
+            Menú de ejemplo editable para tu restaurante
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+          <!-- SECCIÓN: PANINIS & SANDWICHES -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-caramelo font-bold border-b border-borde pb-2 mb-4">
+              Paninis <span class="text-[10px] font-normal text-carbon/60">(Incluye 1 acompañante)</span>
+            </h3>
+            <ul class="space-y-3.5 mb-8">
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Panini Clásico de Jamón &amp; Quesos</span>
+                  <p class="font-sans text-xs text-carbon/65">Jamón horneado, mozzarella, cheddar, tomate fresco y glaseado balsámico</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$13.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Panini Toscana de Pollo</span>
+                  <p class="font-sans text-xs text-carbon/65">Pechuga desmenuzada, pesto de albahaca, mozzarella y tomate cherry</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$13.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Panini del Huerto</span>
+                  <p class="font-sans text-xs text-carbon/65">Pimientos asados, hongos, elote dulce, zanahoria y crema de albahaca</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$12.50</span>
+              </li>
+            </ul>
+
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-terracota font-bold border-b border-borde pb-2 mb-4">
+              Sandwiches <span class="text-[10px] font-normal text-carbon/60">(Papas / Ensalada)</span>
+            </h3>
+            <ul class="space-y-3.5">
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Bistró Club Sandwich</span>
+                  <p class="font-sans text-xs text-carbon/65">Jamón, pollo a la plancha, tocino, queso, lechuga y aderezo de la casa</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$14.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Sandwich de Res Gratinada</span>
+                  <p class="font-sans text-xs text-carbon/65">Láminas de res salteadas, mozzarella, cheddar, cebolla caramelizada y pimientos</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$15.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Sandwich Picante de la Parrilla</span>
+                  <p class="font-sans text-xs text-carbon/65">Hojas verdes frescas, tiras de res, parmesano, mozzarella y toque picante</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$15.50</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SECCIÓN: ENSALADAS & PASTAS -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-salvia font-bold border-b border-borde pb-2 mb-4">
+              Ensaladas
+            </h3>
+            <ul class="space-y-3.5 mb-8">
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Ensalada de la Casa</span>
+                  <p class="font-sans text-xs text-carbon/65">Mix de hojas verdes, fresas, gajos de mandarina, parmesano y nuez caramelizada</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$10.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Ensalada Parrillera</span>
+                  <p class="font-sans text-xs text-carbon/65">Hojas verdes, carne a la brasa, mezcla de quesos, hongos, cebolla caramelizada y tocino</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$14.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Ensalada de Res &amp; Quesos</span>
+                  <p class="font-sans text-xs text-carbon/65">Escarola fresca, fajitas de res, láminas de parmesano, mozzarella y cheddar</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$14.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Ensalada Mediterránea de Pollo</span>
+                  <p class="font-sans text-xs text-carbon/65">Hojas frescas, pollo a la plancha o crujiente, fresas y vinagreta balsámica</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$13.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Ensalada Costa &amp; Camarón</span>
+                  <p class="font-sans text-xs text-carbon/65">Lechuga fresca, camarones salteados, frutos rojos y reducción balsámica</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$16.50</span>
+              </li>
+            </ul>
+
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-caramelo font-bold border-b border-borde pb-2 mb-4">
+              Pastas <span class="text-[10px] font-normal text-carbon/60">(Tagliatelle / Spaghetti / Rigatoni)</span>
+            </h3>
+            <ul class="space-y-3.5">
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Al Parmesano (Clásica / Pollo / Camarón)</span>
+                  <p class="font-sans text-xs text-carbon/65">Con nuestra salsa cremosa de queso añejado</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-xs font-semibold text-carbon whitespace-nowrap">$13 / $15 / $17</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Al Pesto Genovés (Clásica / Pollo)</span>
+                  <p class="font-sans text-xs text-carbon/65">Albahaca fresca, parmesano, aceite de oliva extra virgen y nueces</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-xs font-semibold text-carbon whitespace-nowrap">$13 / $15</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SECCIÓN: BRUNCH & POSTRES -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-frutos font-bold border-b border-borde pb-2 mb-4">
+              Brunch <span class="text-[10px] font-normal text-carbon/60">(Disponible todo el día)</span>
+            </h3>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Brunch Benedictino del Jardín</span>
+                  <p class="font-sans text-xs text-carbon/65">Huevos pochados con salsa holandesa, arúgula fresca y tomates cherry</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$14.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Sandwich Mañanero Bistró</span>
+                  <p class="font-sans text-xs text-carbon/65">Huevo cremoso, jamón horneado, tocino y queso con aderezo artesanal</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$14.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Crepa Matutina de la Casa</span>
+                  <p class="font-sans text-xs text-carbon/65">Huevo, jamón y mezcla de quesos en salsa blanca ligera</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$13.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-serif text-lg font-semibold text-carbon">Brioche Dorado &amp; Frutos del Bosque</span>
+                  <p class="font-sans text-xs text-carbon/65">Pan brioche artesanal sellado a la mantequilla con compota de berries</p>
+                </div>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono text-sm font-semibold text-carbon whitespace-nowrap">$11.50</span>
+              </li>
+            </ul>
+
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-carbon font-bold border-b border-borde pb-2 mb-4">
+              Más Especialidades &amp; Postres
+            </h3>
+            <ul class="space-y-2.5 text-xs">
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Crepas de Res (Clásica, Italiana o Picante)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$15.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Crepas de Pollo (Parmesano, Pesto o Ahumada)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$14.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Crepas Clásicas (Jamón &amp; Queso / Vegetariana)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$13.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Rollos Crujientes Salados (Pollo / Cerdo / Napolitano)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$14.50 / $13.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Crepas &amp; Waffles Dulces (Sabores de estación + helado)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$12.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Postres del Taller: Beignets / Cannoli / Tartaleta</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$9.50 – $11.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-2">
+                <span class="font-serif text-base font-semibold text-carbon">Entradas para Compartir: Carpaccio / Tabla / Bruschettas</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-2"></span>
+                <span class="font-mono font-semibold">$9.00 – $18.00</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 4: CARTA COMPLETA DE BEBIDAS (DEMO)
+         ====================================================================== -->
+    <section id="carta-bebidas" class="page-main-container !pt-4" aria-label="Carta de Bebidas de Bistro Demo">
+      <div class="bg-hueso border-2 border-borde rounded-3xl p-7 md:p-12 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-carbon via-caramelo to-frutos"></div>
+
+        <!-- Carta Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-borde pb-6 mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.24em] text-caramelo font-semibold">
+              CARTA DE BAR &amp; BEBIDAS • BISTRO DEMO
+            </span>
+            <h2 class="font-serif text-3xl md:text-5xl font-medium text-carbon mt-1">
+              Cervezas, Sangrías, Cocteles &amp; Vinos
+            </h2>
+          </div>
+          <p class="font-serif italic text-base md:text-lg text-carbon/70">
+            Selección ilustrativa de barra y cava
+          </p>
+        </div>
+
+        <!-- 3 Columns Drink Carta -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+          <!-- Column 1: Cervezas & Sangrías -->
+          <div class="space-y-8">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-caramelo font-bold border-b border-borde pb-2 mb-4">
+                Cervezas
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Lager Clásica Nacional / Pilsner Ligera</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$4.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Lager Ultra Ligera</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$5.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Rubia Importada</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$6.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Pilsner Europea Premium</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$6.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Preparado Michelada de la Casa</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$2.00</span>
+                </li>
+              </ul>
+
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-terracota font-semibold mt-4 mb-2">
+                Cervezas Artesanales de Barril
+              </p>
+              <ul class="space-y-1.5 text-xs">
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Ámbar Tostada / Vainilla &amp; Nuez / Porter de Café</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$6.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>IPA Cítrica / Pale Ale de Estación</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$7.50</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-frutos font-bold border-b border-borde pb-2 mb-4">
+                Sangrías
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Sangría Tinta o Blanca (Copa)</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$8.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Sangría Tinta o Blanca (Jarra)</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$24.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Sangría de la Casa (Botella)</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$26.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-medium">Sangría Artesanal Reserva (1.5 L / 3 L)</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$32 / $58</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Column 2: Cocteles & Destilados -->
+          <div class="space-y-8">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-caramelo font-bold border-b border-borde pb-2 mb-4">
+                Cocteles de Autor
+              </h3>
+              <ul class="space-y-2.5 text-sm">
+                <li class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-serif text-base font-semibold">Bistró Moscow Mule</span>
+                    <p class="font-sans text-[11px] text-carbon/60">Jengibre fresco / Arándanos / Frutos Rojos</p>
+                  </div>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$9.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-serif text-base font-semibold">Mojito &amp; Daiquiri Artesanal</span>
+                    <p class="font-sans text-[11px] text-carbon/60">Hierbabuena clásica, Fresa, Frutos Rojos o Mora</p>
+                  </div>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$8.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-semibold">Coctel de Fresa y Arándanos con Ron</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$10.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-serif text-base font-semibold">Mimosa Cítrica / Margarita Clásica</span>
+                    <p class="font-sans text-[11px] text-carbon/60">Jugo natural con espumante o Tequila y licor de naranja</p>
+                  </div>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$9.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-semibold">Bloody Mary Especiado</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$9.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-semibold">Gin Martini / Vodka Martini Clásico</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$10.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-base font-semibold">Martini Reserva Especial</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono text-xs font-semibold">$12 / $15</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-terracota font-bold border-b border-borde pb-2 mb-4">
+                Destilados
+              </h3>
+              <ul class="space-y-1.5 text-xs">
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Ron Añejo (4 / 7 / 12 años)</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$5 / $7 / $9</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Gin Tonic Botánico</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$8.50</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Whisky Bourbon / Escocés 12 años</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$10 / $11</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Whisky Single Malt Reserva</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$16.00</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Vodka Clásico / Premium / Ultra</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$6 / $8 / $12</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-2">
+                  <span>Tequila Reposado / Añejo</span>
+                  <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                  <span class="font-mono font-semibold">$7 / $9</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Column 3: Vinos -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-frutos font-bold border-b border-borde pb-2 mb-4">
+              Vinos (Tintos, Blancos, Rosados &amp; Espumantes)
+            </h3>
+
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-caramelo font-semibold mb-1.5">
+              Vinos Tintos
+            </p>
+            <ul class="space-y-1 text-xs mb-4">
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Copa de Vino Tinto de la Casa</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$9.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Tempranillo Joven / Tinto del Valle</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$24.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Cava de la Casa Cabernet / Merlot</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$28.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Selección Italiana Merlot / Sangiovese</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$32.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Reserva del Sur Malbec / Carmenere</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$38.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Gran Reserva Cabernet Sauvignon</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$55.00</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Edición Limitada de Bodega</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$75 / $95</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Uva Espumosa Tinta o Blanca (Sin Alcohol)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$12.00</span>
+              </li>
+            </ul>
+
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-caramelo font-semibold mb-1.5">
+              Blancos, Rosados, Espumantes &amp; Orgánicos
+            </p>
+            <ul class="space-y-1 text-xs">
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Copa de Vino Blanco de la Casa</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$9.50</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Blancos: Sauvignon Blanc / Chardonnay / Pinot Grigio</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$24 – $42</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Rosados: Rosé Seco / Frizzante de Verano</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$26 / $30</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Espumantes: Prosecco Brut / Cava / Lambrusco</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$28 – $52</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-1">
+                <span>Vinos Orgánicos (Chardonnay, Riesling, Pinot Noir)</span>
+                <span class="flex-1 border-b border-dotted border-borde mx-1"></span>
+                <span class="font-mono font-semibold">$44 / $52</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

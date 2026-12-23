@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Demo — Plantilla de Restaurante | Inicio</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F9F6F0',
+            marfil: '#F3ECE0',
+            hueso: '#FFFFFF',
+            borde: '#E5DEC9',
+            carbon: '#231F20',
+            caramelo: '#C88A3B',
+            terracota: '#A65A3A',
+            frutos: '#7A2E3A',
+            salvia: '#5E7153',
+            cacao: '#3B2314'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-crema text-carbon editorial-grid-bg antialiased selection:bg-caramelo/20">
+
+  <!-- Top Viewport Hairline Scroll Progress -->
+  <div id="top-scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       A. BARRA DE NAVEGACIÓN (INICIO, MENÚ, NOSOTROS, CONTACTO)
+       ======================================================================== -->
+  <header id="site-header" class="site-header">
+    <!-- Left: Brand Emblem & Typographic Logo -->
+    <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none">
+      <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-caramelo bg-carbon text-crema shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <span class="font-serif text-sm font-semibold tracking-wider text-caramelo">BD</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif text-lg md:text-xl font-semibold tracking-[0.16em] text-carbon leading-none">
+          BISTRO DEMO
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.22em] text-terracota uppercase mt-1">
+          Plantilla de Restaurante • Demo Interactivo
+        </span>
+      </div>
+    </a>
+
+    <!-- Center: Multi-Page Navigation (Inicio, Menú, Nosotros, Contacto) -->
+    <nav aria-label="Navegación principal">
+      <ul class="primary-nav-list">
+        <li><a href="./index.html" class="nav-page-link" aria-current="page">Inicio</a></li>
+        <li><a href="./menu.html" class="nav-page-link">Menú</a></li>
+        <li><a href="./nosotros.html" class="nav-page-link">Nosotros</a></li>
+        <li><a href="./contacto.html" class="nav-page-link">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- Right: Reservar Button -->
+    <div class="flex items-center">
+      <a href="./contacto.html#reservar" class="btn-pill-reserve ui-chrome-no-select">
+        <span class="dot"></span>
+        <span>Reservar</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         B. SECCIÓN 1: HERO (SOLO EL CÍRCULO PRINCIPAL DE LA CREPA)
+         ====================================================================== -->
+    <section id="hero-section" class="hero-scroll-track" aria-label="El Arte de la Crepa Artesanal">
+      <div class="hero-sticky-viewport">
+
+        <!-- Central Main Crepe Circle (Clean, without outer decorative concentric rings) -->
+        <div id="hero-plate-stage" class="geometric-plate-stage gpu-layer">
+          <div class="plate-warm-glow" aria-hidden="true"></div>
+
+          <div id="hero-photo-frame" class="hero-crepe-photo-frame gpu-layer">
+            <img
+              id="hero-crepe-img"
+              class="hero-crepe-photo"
+              src="https://images.unsplash.com/photo-1637036124732-cb0fab13bb15?auto=format&fit=crop&w=900&q=80"
+              alt="Plato insignia artesanal de Bistro Demo"
+              fetchpriority="high"
+              width="480"
+              height="480"
+            />
+            <div class="hero-crepe-photo-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Giant Editorial Title in Two Lines (Separates on scroll) -->
+        <div class="hero-title-layer">
+          <div id="hero-eyebrow" class="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-caramelo bg-crema/90 px-4 py-1 rounded-full border border-borde backdrop-blur-sm gpu-layer">
+            <span class="h-[1.5px] w-6 bg-caramelo"></span>
+            <span>Bistro Demo • Plantilla Gastronómica</span>
+            <span class="h-[1.5px] w-6 bg-caramelo"></span>
+          </div>
+
+          <h1 class="flex flex-col items-center">
+            <span id="hero-title-line-1" class="hero-title-line gpu-layer">
+              EL ARTE DE LA
+            </span>
+            <span id="hero-title-line-2" class="hero-title-line gpu-layer mt-1 md:mt-2">
+              COCINA <span class="italic-accent">ARTESANAL</span>
+            </span>
+          </h1>
+
+          <p id="hero-subtitle" class="mt-5 max-w-md text-center font-sans text-xs md:text-sm text-carbon/80 bg-crema/90 px-5 py-1.5 rounded-full border border-borde/80 backdrop-blur-sm tracking-wide leading-relaxed gpu-layer">
+            Recetas de autor, ingredientes de temporada y café de especialidad.
+          </p>
+        </div>
+
+        <!-- Floating Bistro Essence Card (Enters from the right on scroll, without color palette box) -->
+        <div class="hero-info-card-wrap">
+          <article id="hero-bistro-card" class="hero-bistro-card gpu-layer" aria-label="Esencia de Bistro Demo">
+            <div class="flex items-center justify-between border-b border-borde pb-3 mb-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-caramelo font-semibold">
+                Esencia del Bistró
+              </span>
+              <a
+                href="./nosotros.html"
+                class="font-mono text-[10px] tracking-[0.14em] text-terracota hover:underline"
+              >
+                CONÓCENOS →
+              </a>
+            </div>
+
+            <p class="font-serif italic text-xl md:text-2xl text-carbon leading-snug mb-5">
+              “Cocina fresca al momento • Recetas de autor • Café de especialidad”
+            </p>
+
+            <!-- 3 Staggered Pillars -->
+            <div class="space-y-3.5">
+              <div class="stagger-pillar flex items-start justify-between gap-3 border-b border-borde/70 pb-3">
+                <div class="flex items-start gap-2.5">
+                  <span class="font-mono text-[11px] text-caramelo mt-0.5">01</span>
+                  <div>
+                    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.13em] text-carbon">
+                      Preparación fresca al momento
+                    </h2>
+                    <p class="font-sans text-xs text-carbon/65 mt-0.5 leading-relaxed">
+                      Masas de reposo lento en frío y cocción al instante para lograr texturas crujientes y centros suaves.
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] text-terracota bg-crema border border-borde px-2 py-0.5 whitespace-nowrap">
+                  12H REPOSO
+                </span>
+              </div>
+
+              <div class="stagger-pillar flex items-start justify-between gap-3 border-b border-borde/70 pb-3">
+                <div class="flex items-start gap-2.5">
+                  <span class="font-mono text-[11px] text-caramelo mt-0.5">02</span>
+                  <div>
+                    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.13em] text-carbon">
+                      Técnica de bistró clásico
+                    </h2>
+                    <p class="font-sans text-xs text-carbon/65 mt-0.5 leading-relaxed">
+                      Cocción en plancha de hierro fundido con ingredientes seleccionados de estación.
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] text-terracota bg-crema border border-borde px-2 py-0.5 whitespace-nowrap">
+                  195°C PLANCHA
+                </span>
+              </div>
+
+              <div class="stagger-pillar flex items-start justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                  <span class="font-mono text-[11px] text-caramelo mt-0.5">03</span>
+                  <div>
+                    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.13em] text-carbon">
+                      Café de especialidad
+                    </h2>
+                    <p class="font-sans text-xs text-carbon/65 mt-0.5 leading-relaxed">
+                      Granos de altura en tueste medio calibrados para maridar con notas dulces y saladas.
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] text-frutos bg-crema border border-borde px-2 py-0.5 whitespace-nowrap">
+                  ORIGEN ÚNICO
+                </span>
+              </div>
+            </div>
+
+            <div class="stagger-pillar mt-5 pt-3.5 border-t border-borde flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em]">
+              <a href="./menu.html" class="text-carbon hover:text-caramelo font-semibold transition">VER CARTA COMPLETA →</a>
+              <a href="#dial-section" class="text-caramelo font-semibold hover:underline">EXPLORAR PLATOS ↓</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         C. SECCIÓN 2: MEDIO CÍRCULO DEL TELÉFONO
+            (El círculo va saliendo de la rueda, se desvanece y su imagen +
+             información se convierten en el fondo de toda la sección)
+         ====================================================================== -->
+    <section id="dial-section" class="dial-scroll-track" aria-label="Especialidades en Rueda de Teléfono">
+      <div class="dial-sticky-viewport">
+
+        <!-- 1. FULL-SECTION BACKGROUND SHOWCASE (Image + Information as the Section Background) -->
+        <div id="dial-bg-layer" class="dial-bg-layer">
+          <!-- Populated by JS with the 6 full-bleed background dish photos -->
+          <div id="dial-bg-slides" class="absolute inset-0"></div>
+          <div class="dial-bg-scrim" aria-hidden="true"></div>
+
+          <!-- Dish Information Integrated into the Background of the Telephone Section -->
+          <div id="dial-bg-info-content" class="dial-bg-info-content gpu-layer" aria-live="polite">
+            <div class="max-w-2xl">
+              <!-- Top Category & Dish Number Pills -->
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="inline-flex items-center gap-2 bg-carbon/80 backdrop-blur-md text-caramelo px-4 py-1.5 rounded-full border border-caramelo/60">
+                  <span class="h-2.5 w-2.5 rounded-full bg-caramelo"></span>
+                  <span id="bg-info-num" class="font-mono text-xs uppercase tracking-[0.18em] font-semibold">
+                    PLATO 01 / 06
+                  </span>
+                </div>
+
+                <span id="bg-info-category" class="font-mono text-xs uppercase tracking-[0.16em] bg-crema/95 text-carbon px-4 py-1.5 rounded-full font-semibold">
+                  ESPECIALIDAD SALADA
+                </span>
+
+                <span id="bg-info-temp" class="font-mono text-xs uppercase tracking-[0.16em] text-crema/80">
+                  SALSA CREMOSA &amp; HIERBAS FINAS
+                </span>
+              </div>
+
+              <!-- Giant Title & Golden Price Pill -->
+              <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-crema/20">
+                <h2 id="bg-info-title" class="font-serif text-4xl md:text-6xl font-semibold text-crema leading-none">
+                  01 — Crepa del Puerto
+                </h2>
+
+                <span id="bg-info-price" class="font-mono text-xl md:text-2xl font-bold text-carbon bg-caramelo px-5 py-1.5 rounded-full shadow-lg border border-crema/50 whitespace-nowrap">
+                  $18.50
+                </span>
+              </div>
+
+              <!-- Large Description -->
+              <p id="bg-info-desc" class="font-sans text-base md:text-lg text-crema/90 leading-relaxed mt-5">
+                Camarones salteados al vino blanco en salsa cremosa de parmesano y hierbas mediterráneas (disponible también en versión picante suave).
+              </p>
+
+              <!-- 3 Large Sensory Bars on the Section Background: Dulzor, Umami, Crujiente -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-7 pt-6 border-t border-crema/20">
+                <div>
+                  <div class="flex justify-between font-mono text-xs uppercase tracking-[0.15em] text-crema font-semibold mb-2">
+                    <span>Dulzor</span>
+                    <span id="bg-bar-val-1" class="text-caramelo">20%</span>
+                  </div>
+                  <div class="h-3 w-full bg-crema/20 rounded-full overflow-hidden">
+                    <div id="bg-bar-fill-1" class="h-full bg-caramelo origin-left transition-transform duration-300" style="transform: scaleX(0.20);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-xs uppercase tracking-[0.15em] text-crema font-semibold mb-2">
+                    <span>Umami</span>
+                    <span id="bg-bar-val-2" class="text-caramelo">96%</span>
+                  </div>
+                  <div class="h-3 w-full bg-crema/20 rounded-full overflow-hidden">
+                    <div id="bg-bar-fill-2" class="h-full bg-terracota origin-left transition-transform duration-300" style="transform: scaleX(0.96);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-xs uppercase tracking-[0.15em] text-crema font-semibold mb-2">
+                    <span>Crujiente</span>
+                    <span id="bg-bar-val-3" class="text-caramelo">82%</span>
+                  </div>
+                  <div class="h-3 w-full bg-crema/20 rounded-full overflow-hidden">
+                    <div id="bg-bar-fill-3" class="h-full bg-frutos origin-left transition-transform duration-300" style="transform: scaleX(0.82);"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fold Geometry & Coffee Pairing on the Section Background -->
+              <div class="mt-7 pt-6 border-t border-crema/20 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="relative h-14 w-14 shrink-0 flex items-center justify-center rounded-full border border-caramelo/60 bg-carbon/75 backdrop-blur-sm">
+                    <svg id="bg-fold-svg" class="h-9 w-9 transition-transform duration-500" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="28" stroke="#E5DEC9" stroke-opacity="0.4" stroke-width="1.2" />
+                      <circle cx="32" cy="32" r="20" stroke="#C88A3B" stroke-width="1.2" stroke-dasharray="2 3" />
+                      <path id="bg-fold-path" d="M32 32 L56 18 A28 28 0 0 1 56 46 Z" fill="#C88A3B" fill-opacity="0.32" stroke="#C88A3B" stroke-width="1.6" />
+                      <circle cx="32" cy="32" r="2.5" fill="#F9F6F0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p id="bg-info-fold" class="font-serif italic text-2xl text-caramelo leading-none">
+                      Crepa del Puerto Clásica / Picante
+                    </p>
+                    <p id="bg-info-pairing" class="font-sans text-sm text-crema/80 mt-1">
+                      Maridaje sugerido: Copa de Vino Blanco de la Casa
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="./menu.html"
+                  class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] bg-crema/15 hover:bg-caramelo text-crema hover:text-carbon px-5 py-3 rounded-full border border-caramelo/60 backdrop-blur-sm transition"
+                >
+                  <span>Ver Menú Completo →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. FOREGROUND: GIANT HALF-CIRCLE ROTARY TELEPHONE & EMERGING/DISSOLVING CIRCLES -->
+        <div id="rotary-wheel-stage" class="rotary-wheel-stage">
+
+          <!-- GIANT HALF-CIRCLE ROTARY TELEPHONE ON THE LEFT -->
+          <div id="rotary-phone-assembly" class="rotary-phone-assembly ui-chrome-no-select">
+
+            <!-- Outer Bakelite & Brushed Brass Telephone Rim -->
+            <div class="rotary-base-bezel" aria-hidden="true"></div>
+
+            <!-- Stationary Warm Ivory Plate -->
+            <div id="rotary-number-plate" class="rotary-number-plate" aria-hidden="true"></div>
+
+            <!-- Rotating Perforated Disc SVG (Only 6 Circular Cutouts) -->
+            <div
+              id="rotary-finger-wheel"
+              class="rotary-finger-wheel gpu-layer"
+              aria-hidden="true"
+            >
+              <svg id="finger-wheel-svg" class="finger-wheel-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="wheelAcrylicGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+                    <stop offset="48%" stop-color="#F5EAD6" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#C88A3B" stop-opacity="0.42" />
+                  </linearGradient>
+
+                  <linearGradient id="brassRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E8C07D" />
+                    <stop offset="50%" stop-color="#C88A3B" />
+                    <stop offset="100%" stop-color="#8C581A" />
+                  </linearGradient>
+
+                  <mask id="fingerHolesMask">
+                    <rect x="0" y="0" width="500" height="500" fill="white" />
+                    <circle cx="250" cy="250" r="86" fill="black" />
+                    <g id="mask-cutout-circles" fill="black"></g>
+                  </mask>
+                </defs>
+
+                <circle
+                  cx="250"
+                  cy="250"
+                  r="238"
+                  fill="url(#wheelAcrylicGrad)"
+                  stroke="url(#brassRimGrad)"
+                  stroke-width="5"
+                  mask="url(#fingerHolesMask)"
+                />
+
+                <g id="wheel-hole-bezels"></g>
+              </svg>
+            </div>
+
+            <!-- Center Stationary Telephone Emblem -->
+            <div id="rotary-center-cap" class="rotary-center-cap" aria-hidden="true">
+              <span class="font-serif text-xl md:text-2xl font-bold tracking-widest text-caramelo">BD</span>
+              <span class="font-mono text-[8px] uppercase tracking-[0.2em] text-crema/80 mt-1">
+                BISTRO DEMO
+              </span>
+              <span class="font-serif italic text-xs text-caramelo/90 mt-0.5">
+                Plantilla
+              </span>
+            </div>
+
+          </div>
+
+          <!-- THE 6 MAIN DISH CIRCLES (Each circle emerges out of the wheel and dissolves into the background!) -->
+          <div
+            id="rotary-circles-orbit-layer"
+            class="rotary-circles-stage-layer"
+            role="list"
+            aria-label="Los 6 platos principales del menú"
+          ></div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GSAP + ScrollTrigger + ScrollToPlugin from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+
+  <script src="./app.js"></script>
+</body>
+</html>

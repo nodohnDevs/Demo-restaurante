@@ -1,0 +1,798 @@
+/* ==========================================================================
+   BISTRO DEMO — Plantilla de Restaurante Multi-Página, Scroll Kinematics &
+   Rueda Rotatoria Interactiva
+   ========================================================================== */
+
+:root {
+  --bg-primary: #F9F6F0;
+  --bg-ivory: #F3ECE0;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E5DEC9;
+  --text-primary: #231F20;
+  --text-muted: rgba(35, 31, 32, 0.68);
+  --text-faint: rgba(35, 31, 32, 0.45);
+  --accent-caramel: #C88A3B;
+  --accent-terracotta: #A65A3A;
+  --accent-berry: #7A2E3A;
+  --accent-sage: #5E7153;
+  --accent-cacao: #3B2314;
+  --brass-highlight: #E8C07D;
+  --brass-deep: #966221;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  color-scheme: light;
+  accent-color: var(--accent-caramel);
+  scrollbar-color: var(--accent-caramel) var(--bg-primary);
+  scrollbar-width: auto;
+}
+
+/* Native Cross-Document View Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(200, 138, 59, 0.24);
+  color: var(--text-primary);
+}
+
+/* Subtle architectural grid background lines */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(229, 222, 201, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 222, 201, 0.4) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+/* Hardware acceleration utility */
+.gpu-layer {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Apply user-select: none strictly to interactive UI chrome/drag handles, never content text */
+.ui-chrome-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ==========================================================================
+   A. NAVBAR (INICIO, MENÚ, NOSOTROS, CONTACTO)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 82px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+  background-color: rgba(249, 246, 240, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 222, 201, 0.65);
+  transition: background-color 0.3s ease, border-color 0.3s ease, height 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(249, 246, 240, 0.94);
+  border-bottom-color: var(--border-subtle);
+}
+
+#top-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-caramel), var(--accent-terracotta), var(--accent-berry));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 110;
+  will-change: transform;
+}
+
+.primary-nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+  list-style: none;
+}
+
+.nav-page-link {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(35, 31, 32, 0.72);
+  text-decoration: none;
+  padding: 0.4rem 0.15rem;
+  transition: color 0.2s ease;
+}
+
+.nav-page-link:hover,
+.nav-page-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.nav-page-link[aria-current="page"] {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.nav-page-link[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  background-color: var(--text-primary);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    #top-scroll-progress {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(block root);
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes header-compact {
+      from {
+        height: 82px;
+        background-color: rgba(249, 246, 240, 0.72);
+      }
+      to {
+        height: 68px;
+        background-color: rgba(249, 246, 240, 0.95);
+        border-bottom-color: #E5DEC9;
+      }
+    }
+
+    .site-header {
+      animation: header-compact auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 140px;
+    }
+  }
+}
+
+.btn-pill-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--text-primary);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+.btn-pill-reserve:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  transform: translateY(-1px);
+}
+
+.btn-pill-reserve .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-caramel);
+  transition: transform 0.25s ease;
+}
+
+.btn-pill-reserve:hover .dot {
+  transform: scale(1.35);
+}
+
+/* ==========================================================================
+   B. SECCIÓN 1: HERO LIMPIO (SOLO EL CÍRCULO PRINCIPAL DE LA CREPA)
+   ========================================================================== */
+
+.hero-scroll-track {
+  position: relative;
+  height: 200vh;
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geometric-plate-stage {
+  position: relative;
+  width: clamp(270px, 34vw, 420px);
+  height: clamp(270px, 34vw, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  z-index: 10;
+}
+
+.plate-warm-glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(200, 138, 59, 0.25) 0%,
+    rgba(166, 90, 58, 0.1) 55%,
+    rgba(249, 246, 240, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.hero-crepe-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--bg-card);
+  box-shadow:
+    0 24px 60px -15px rgba(35, 31, 32, 0.28),
+    0 0 0 2px var(--accent-caramel);
+  z-index: 2;
+  background-color: var(--bg-ivory);
+}
+
+.hero-crepe-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.04) saturate(1.08);
+  will-change: transform;
+}
+
+.hero-crepe-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(35, 31, 32, 0.05) 0%, rgba(35, 31, 32, 0.28) 100%);
+  pointer-events: none;
+}
+
+.hero-title-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+  padding: 0 1.5rem;
+}
+
+.hero-title-line {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.65rem, 7.2vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 2px 24px rgba(249, 246, 240, 0.95), 0 0 12px rgba(249, 246, 240, 0.9);
+  will-change: transform, opacity;
+}
+
+.hero-title-line .italic-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-caramel);
+}
+
+.hero-info-card-wrap {
+  position: absolute;
+  right: clamp(1.25rem, 6vw, 5.5rem);
+  top: 52%;
+  transform: translateY(-50%);
+  width: min(460px, 90vw);
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.hero-bistro-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  box-shadow: 0 24px 60px -20px rgba(35, 31, 32, 0.1);
+  position: relative;
+  opacity: 0;
+  transform: translate3d(72px, 0, 0);
+  will-change: transform, opacity;
+}
+
+.hero-bistro-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-caramel), var(--accent-terracotta), var(--accent-berry));
+}
+
+.stagger-pillar {
+  opacity: 0;
+  transform: translate3d(28px, 12px, 0);
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   C. SECCIÓN 2: MEDIO CÍRCULO DEL TELÉFONO A LA IZQUIERDA
+      + CÍRCULO QUE VA SALIENDO DE LA RUEDA Y SE DESVANECE
+      + IMAGEN E INFORMACIÓN CONVERTIDAS EN EL FONDO DE TODA LA SECCIÓN
+   ========================================================================== */
+
+.dial-scroll-track {
+  position: relative;
+  height: 480vh;
+  width: 100%;
+}
+
+.dial-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: #181415;
+}
+
+/* 1. FULL-SECTION BACKGROUND LAYER (Active Dish Photo + Full-Screen Information) */
+.dial-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.dial-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  filter: saturate(1.1) contrast(1.05);
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.dial-bg-photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dial-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 15, 16, 0.85) 0%,
+      rgba(18, 15, 16, 0.45) 30%,
+      rgba(18, 15, 16, 0.78) 54%,
+      rgba(18, 15, 16, 0.92) 100%
+    );
+  pointer-events: none;
+}
+
+/* Dish Information Integrated Directly into the Background of the Telephone Section */
+.dial-bg-info-content {
+  position: absolute;
+  top: 53%;
+  left: clamp(330px, 38vw, 530px);
+  right: clamp(1.5rem, 5vw, 5rem);
+  transform: translate3d(0, -50%, 0);
+  z-index: 30;
+  pointer-events: auto;
+  background: rgba(24, 20, 21, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 138, 59, 0.38);
+  border-radius: 28px;
+  padding: clamp(1.5rem, 2.8vw, 2.5rem);
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.65);
+  will-change: transform, opacity;
+}
+
+.rotary-wheel-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Giant Half-Circle Rotary Telephone Anchored on the Left Edge */
+.rotary-phone-assembly {
+  position: absolute;
+  top: 53%;
+  left: 0;
+  width: clamp(780px, 110vh, 1120px);
+  height: clamp(780px, 110vh, 1120px);
+  transform: translate(-63%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* Outer Bakelite & Brushed Brass Telephone Rim */
+.rotary-base-bezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 60% 45%, #352F30 0%, #231F20 62%, #151213 100%);
+  border: 12px solid #C88A3B;
+  box-shadow:
+    28px 0 85px -15px rgba(0, 0, 0, 0.65),
+    inset 0 3px 10px rgba(255, 255, 255, 0.25),
+    inset 0 -12px 28px rgba(0, 0, 0, 0.65),
+    0 0 0 16px rgba(200, 138, 59, 0.16);
+}
+
+/* Warm Ivory Number Plate Underneath the Rotating Wheel */
+.rotary-number-plate {
+  position: absolute;
+  inset: 3.4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 65% 50%, #FAF7F2 0%, #F2E9D8 72%, #E2D2B5 100%);
+  border: 3.5px solid #C88A3B;
+  box-shadow: inset 0 8px 30px rgba(35, 31, 32, 0.18);
+}
+
+/* Rotating Perforated Wheel Layer */
+.rotary-finger-wheel {
+  position: absolute;
+  inset: 2.2%;
+  border-radius: 50%;
+  z-index: 20;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.rotary-finger-wheel:active {
+  cursor: grabbing;
+}
+
+.finger-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Center Stationary Medallion on the Left Edge of the Half-Telephone */
+.rotary-center-cap {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 45%, #2E2829 0%, #171314 100%);
+  border: 6px solid #C88A3B;
+  box-shadow:
+    12px 0 36px rgba(0, 0, 0, 0.45),
+    inset 0 2px 10px rgba(255, 255, 255, 0.18),
+    0 0 0 10px rgba(35, 31, 32, 0.9);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 11%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ORBITING CIRCLES THAT EMERGE OUT OF THE WHEEL & DISSOLVE INTO BACKGROUND
+   ========================================================================== */
+
+.rotary-circles-stage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.rotary-dish-circle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 156px;
+  height: 156px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 4px solid var(--accent-caramel);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 25;
+  will-change: transform, width, height, left, top, opacity;
+}
+
+.rotary-dish-circle:hover {
+  border-color: #FFFFFF;
+  box-shadow:
+    0 18px 40px -6px rgba(0, 0, 0, 0.65),
+    0 0 0 5px rgba(200, 138, 59, 0.45);
+}
+
+.circle-compact-view {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.circle-compact-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.86) contrast(1.06);
+  transition: transform 0.4s ease;
+}
+
+.rotary-dish-circle:hover .circle-compact-img {
+  transform: scale(1.08);
+}
+
+.circle-compact-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(35, 31, 32, 0.14) 0%,
+    rgba(35, 31, 32, 0.84) 85%
+  );
+}
+
+.circle-compact-number {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(35, 31, 32, 0.92);
+  border: 1.5px solid var(--accent-caramel);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.circle-compact-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.circle-compact-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.12;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.circle-compact-price {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #231F20;
+  background-color: var(--accent-caramel);
+  padding: 1.5px 9px;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+/* ==========================================================================
+   D. MULTI-PAGE SECTIONS (MENÚ, NOSOTROS, CONTACTO)
+   ========================================================================== */
+
+.page-main-container {
+  padding-top: 112px;
+  padding-bottom: 80px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.menu-catalog-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px -18px rgba(35, 31, 32, 0.1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.menu-catalog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 55px -16px rgba(35, 31, 32, 0.16);
+}
+
+.bistro-input {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bistro-input:focus {
+  outline: none;
+  border-color: var(--accent-caramel);
+  box-shadow: 0 0 0 3px rgba(200, 138, 59, 0.2);
+}
+
+.bistro-input:not([type="range"]):user-invalid {
+  border-color: #B91C1C;
+  background-color: rgba(185, 28, 28, 0.04);
+}
+
+.bistro-input:not([type="range"]):user-valid {
+  border-color: var(--accent-sage);
+}
+
+/* ==========================================================================
+   RESPONSIVE & ACCESSIBILITY (prefers-reduced-motion + forced-colors)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .rotary-phone-assembly {
+    width: clamp(640px, 96vh, 860px);
+    height: clamp(640px, 96vh, 860px);
+    transform: translate(-68%, -50%);
+  }
+
+  .dial-bg-info-content {
+    left: clamp(190px, 28vw, 310px);
+    right: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title-line {
+    font-size: clamp(2.05rem, 9.5vw, 3.1rem);
+    white-space: normal;
+  }
+
+  .primary-nav-list {
+    gap: 0.75rem;
+  }
+
+  .nav-page-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-bistro-card,
+  .rotary-base-bezel,
+  .rotary-dish-circle,
+  .menu-catalog-card {
+    border: 2px solid CanvasText;
+  }
+
+  .rotary-dish-circle.is-active-circle,
+  .nav-page-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-bistro-card,
+  .stagger-pillar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

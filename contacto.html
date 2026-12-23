@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Demo — Plantilla de Restaurante | Contacto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F9F6F0',
+            marfil: '#F3ECE0',
+            hueso: '#FFFFFF',
+            borde: '#E5DEC9',
+            carbon: '#231F20',
+            caramelo: '#C88A3B',
+            terracota: '#A65A3A',
+            frutos: '#7A2E3A',
+            salvia: '#5E7153',
+            cacao: '#3B2314'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-crema text-carbon editorial-grid-bg antialiased selection:bg-caramelo/20">
+
+  <div id="top-scroll-progress" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN (INICIO, MENÚ, NOSOTROS, CONTACTO) -->
+  <header id="site-header" class="site-header">
+    <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none">
+      <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-caramelo bg-carbon text-crema shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <span class="font-serif text-sm font-semibold tracking-wider text-caramelo">BD</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif text-lg md:text-xl font-semibold tracking-[0.16em] text-carbon leading-none">
+          BISTRO DEMO
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.22em] text-terracota uppercase mt-1">
+          Plantilla de Restaurante • Demo Interactivo
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="primary-nav-list">
+        <li><a href="./index.html" class="nav-page-link">Inicio</a></li>
+        <li><a href="./menu.html" class="nav-page-link">Menú</a></li>
+        <li><a href="./nosotros.html" class="nav-page-link">Nosotros</a></li>
+        <li><a href="./contacto.html" class="nav-page-link" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center">
+      <a href="#reservar" class="btn-pill-reserve ui-chrome-no-select">
+        <span class="dot"></span>
+        <span>Reservar</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main-container">
+    <section id="reservar" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start py-6">
+      <!-- Left: Bistro Location, Hours & Direct Links -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-caramelo font-semibold">
+            CONTACTO &amp; RESERVAS
+          </span>
+          <h1 class="font-serif text-4xl md:text-5xl font-medium text-carbon mt-2">
+            Visítanos en el Bistró
+          </h1>
+          <p class="font-sans text-sm text-carbon/75 leading-relaxed mt-3">
+            Reserva tu mesa para desayunos, brunch, tardes de café de especialidad o cenas artesanales.
+          </p>
+        </div>
+
+        <div class="bg-hueso border border-borde p-6 rounded-2xl space-y-4 shadow-sm">
+          <div class="border-b border-borde pb-3.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-caramelo">Horarios de Atención</span>
+            <p class="font-sans text-sm font-medium text-carbon mt-1">Lunes a Sábado: 8:00 AM – 10:00 PM</p>
+            <p class="font-sans text-sm text-carbon/75">Domingo: 8:00 AM – 9:00 PM</p>
+          </div>
+
+          <div class="border-b border-borde pb-3.5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracota">Ubicación Demo &amp; Reservas</span>
+            <p class="font-sans text-sm font-medium text-carbon mt-1">Av. Gastronómica 123, Distrito Centro • Ciudad Demo</p>
+            <p class="font-mono text-xs text-caramelo mt-1">📲 WhatsApp / Reservas: +00 1234-5678 • Pedidos y Delivery</p>
+          </div>
+
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-frutos">Redes Sociales</span>
+            <p class="font-sans text-sm text-carbon mt-1">
+              Instagram:
+              <a href="#reservar" class="text-caramelo font-medium hover:underline">
+                @bistrodemo ↗
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Reservation Form -->
+      <div class="lg:col-span-7">
+        <div class="bg-hueso border border-borde p-7 md:p-9 rounded-2xl shadow-md">
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold text-carbon">
+            Reservar una Mesa
+          </h2>
+          <p class="font-sans text-xs md:text-sm text-carbon/65 mt-1 mb-6">
+            Completa tus datos de prueba para probar el formulario de reservación de la plantilla.
+          </p>
+
+          <form id="bistro-reservation-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="res-name" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                  Nombre completo *
+                </label>
+                <input id="res-name" name="name" type="text" required autocomplete="name" placeholder="Ej. Sofía Mendoza" class="bistro-input" />
+              </div>
+
+              <div>
+                <label for="res-phone" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                  Teléfono / WhatsApp *
+                </label>
+                <input id="res-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+00 1234-5678" class="bistro-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="res-date" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                  Fecha *
+                </label>
+                <input id="res-date" name="date" type="date" required class="bistro-input" />
+              </div>
+
+              <div>
+                <label for="res-guests" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                  Personas *
+                </label>
+                <select id="res-guests" name="guests" required class="bistro-input">
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="6">5 - 6 personas</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="res-dish" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                  Plato favorito
+                </label>
+                <select id="res-dish" name="dish" class="bistro-input">
+                  <option value="01">Crepa del Puerto ($18.50)</option>
+                  <option value="02">Crepa Braseada BBQ ($15.50)</option>
+                  <option value="03">Crepa Dorada de Cítricos ($12.50)</option>
+                  <option value="04">Tagliatelle al Parmesano ($13 – $17)</option>
+                  <option value="05">Burger Bistró Ahumada ($15.00)</option>
+                  <option value="06">Waffle &amp; Pollo Crujiente ($14.50)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="res-notes" class="block font-mono text-[10px] uppercase tracking-[0.16em] text-carbon/75 mb-1.5">
+                Notas o peticiones especiales
+              </label>
+              <textarea id="res-notes" name="notes" rows="3" placeholder="Mesa en terraza, aniversario, alergias..." class="bistro-input" style="resize: vertical;"></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-carbon text-crema font-mono text-xs uppercase tracking-[0.16em] px-8 py-3.5 rounded-full border border-caramelo hover:bg-caramelo hover:text-carbon transition cursor-pointer"
+            >
+              <span>Confirmar Reservación</span>
+            </button>
+
+            <div id="reservation-feedback" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-xl bg-crema border border-salvia text-carbon flex items-center gap-3">
+              <span aria-hidden="true" class="text-salvia font-bold">✓</span>
+              <span class="font-sans text-xs md:text-sm">
+                ¡Reservación de prueba registrada! Gracias por explorar la plantilla de <strong>Bistro Demo</strong>.
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
